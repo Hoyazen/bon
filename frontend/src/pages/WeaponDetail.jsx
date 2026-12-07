@@ -1,0 +1,104 @@
+import { useState } from 'react'
+import AnchorSlider from '../components/AnchorSlider.jsx'
+import CommunityStrip from '../components/CommunityStrip.jsx'
+import DetailSection from '../components/DetailSection.jsx'
+import EffectPanel from '../components/EffectPanel.jsx'
+import EntryHero from '../components/EntryHero.jsx'
+import EntryMeta from '../components/EntryMeta.jsx'
+import FavoriteButton from '../components/FavoriteButton.jsx'
+import LoreSection from '../components/LoreSection.jsx'
+import Note from '../components/Note.jsx'
+import RarityBadge from '../components/RarityBadge.jsx'
+import RelatedSection from '../components/RelatedSection.jsx'
+import StatGrid from '../components/StatGrid.jsx'
+import TagBadge from '../components/TagBadge.jsx'
+import UsedBySection from '../components/UsedBySection.jsx'
+import { IDENTITY_LABELS, labelFor } from '../labels.js'
+
+// Fiche d'une arme. Chaque section n'apparaît que si ses données existent :
+// une arme sans détail affiche quand même son en-tête.
+function WeaponDetail({ game, category, entry }) {
+  const data = entry.data ?? {}
+  const itemName = category.itemName ?? category.name.toLowerCase()
+
+  const tags = (
+    <>
+      {entry.rarity && <RarityBadge rarity={entry.rarity} />}
+      {data.identity && (
+        <TagBadge
+          label={labelFor(IDENTITY_LABELS, data.identity)}
+          icon={`/images/${game.slug}/identities/${data.identity}.webp`}
+        />
+      )}
+    </>
+  )
+
+  return (
+    <>
+      <EntryHero
+        backTo={`/${game.slug}/${category.slug}`}
+        backLabel={`All ${category.name.toLowerCase()}`}
+        title={entry.name}
+        favorite={<FavoriteButton game={game.slug} category={category.slug} slug={entry.slug} />}
+        image={entry.image}
+        tags={tags}
+        meta={<EntryMeta itemName={itemName} updatedAt={entry.updatedAt} />}
+      />
+
+      <div className="page-content page-content--compact">
+        {game.notice && <Note>{game.notice}</Note>}
+
+        {data.stats?.length > 0 && (
+          <DetailSection id="stats" title="Stats" subtitle="Final stats">
+            <StatGrid stats={data.stats} />
+          </DetailSection>
+        )}
+
+        {data.effect?.refinements?.length > 0 && <WeaponEffect effect={data.effect} />}
+
+        {data.lore?.en && <LoreSection text={data.lore.en} />}
+
+        <UsedBySection itemName={itemName} />
+
+        {/* les autres armes de la même identité */}
+        {data.identity && (
+          <RelatedSection
+            game={game}
+            category={category}
+            entry={entry}
+            match={(item) => item.attributes?.identity === data.identity}
+            subtitle={`Other ${labelFor(IDENTITY_LABELS, data.identity)} ${category.name.toLowerCase()}`}
+          />
+        )}
+
+        <CommunityStrip gameName={game.name} />
+      </div>
+    </>
+  )
+}
+
+// À part car elle garde son propre état (le raffinement choisi).
+function WeaponEffect({ effect }) {
+  // R1 au départ, comme la maquette
+  const [index, setIndex] = useState(0)
+  const refinements = effect.refinements
+  const steps = refinements.map((_, i) => `R${i + 1}`)
+
+  const slider = (
+    <AnchorSlider
+      label="Refinement"
+      steps={steps}
+      index={index}
+      onChange={setIndex}
+      value={<strong>{steps[index]}</strong>}
+    />
+  )
+
+  return (
+    <DetailSection id="effect" title="Effect" subtitle={`Refinement R1 to R${refinements.length}`}>
+      <EffectPanel name={effect.name?.en} text={refinements[index].en} slider={slider} />
+    </DetailSection>
+  )
+}
+
+export default WeaponDetail

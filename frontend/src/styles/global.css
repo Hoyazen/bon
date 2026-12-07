@@ -1,0 +1,454 @@
+/* CSS commun à toutes les pages, repris de la maquette. */
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+}
+
+a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+/* Zoom discret au survol (sauf liens à icône et .no-zoom) */
+a img {
+  transition: transform 0.35s ease;
+}
+
+a:not([aria-label]):hover img:not(.no-zoom) {
+  transform: scale(1.06);
+}
+
+/* ----- Mise en page : sidebar à gauche, colonne principale à droite ----- */
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  /* Sur mobile, empêche la ligne de la sidebar de s'étirer pendant le chargement
+     (la page sautait ensuite : CLS mesuré par Lighthouse). */
+  align-content: flex-start;
+}
+
+.app-main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenu des pages : toute la largeur, sans le max-width de la maquette (choix volontaire). */
+.page-content {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 64px var(--page-gutter) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+/* Listes et fiches : un peu moins d'espace (maquette) */
+.page-content--compact {
+  padding-top: 40px;
+  gap: 56px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* En-tête avec la bannière en fond (HeroBackground). isolation : le fond reste derrière ce contenu. */
+.hero-banner {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Gris, blanc au survol, orange quand actif */
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Lu par les lecteurs d'écran, invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Petit titre orange précédé d'un trait ("Game database", "New character") */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.status-message {
+  margin: 0;
+  padding: 40px var(--page-gutter);
+  font-size: 15px;
+  color: var(--color-text-faint);
+}
+
+/* Le message de chargement occupe au moins la hauteur de l'écran : le footer ne saute pas (CLS). */
+.loading-space {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ----- Boutons ----- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 800;
+}
+
+/* sinon a:hover mettrait le texte en blanc */
+.btn-accent:hover {
+  color: var(--color-bg);
+  filter: brightness(1.12);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(236, 234, 228, 0.35);
+  background: rgba(12, 13, 16, 0.4);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.btn-ghost:hover {
+  background-color: rgba(236, 234, 228, 0.08);
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* un <button> ne reprend pas la police tout seul */
+button.btn {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Action irréversible : rouge doux en simple contour, moins voyant que le bouton orange */
+.btn-danger {
+  border: 1px solid var(--color-error);
+  background: transparent;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.btn-danger:hover {
+  background-color: rgba(240, 122, 122, 0.1);
+  color: var(--color-error);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-discord {
+  gap: 10px;
+  background: var(--color-discord);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.btn-discord:hover {
+  color: #ffffff;
+  filter: brightness(1.12);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-icon-hover);
+  color: #ffffff;
+}
+
+/* ----- Cartes : bordure et fond un peu plus clairs au survol ----- */
+
+.card {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--color-border-hover);
+  background-color: var(--color-surface-hover);
+}
+
+.panel {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* ----- Badges ----- */
+
+.rarity-badge {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-bg);
+  padding: 5px 9px;
+  background: var(--color-rarity-5);
+}
+
+.rarity-badge--4 {
+  background: var(--color-rarity-4);
+}
+
+.rarity-badge--3 {
+  background: var(--color-rarity-3);
+}
+
+/* ----- Couleurs des tiers (TierRow et TierCard) ----- */
+
+/* Les tiers sont fixés par la base (SSS à D) : leurs couleurs relèvent du design */
+.tier--sss { --tier-color: var(--color-tier-sss); }
+.tier--s { --tier-color: var(--color-tier-s); }
+.tier--a { --tier-color: var(--color-tier-a); }
+.tier--b { --tier-color: var(--color-tier-b); }
+.tier--c { --tier-color: var(--color-tier-c); }
+.tier--d { --tier-color: var(--color-tier-d); }
+
+/* Lettre colorée sur un fond de la même couleur à 14 % */
+.tier-swatch {
+  background: color-mix(in srgb, var(--tier-color) 14%, transparent);
+  color: var(--tier-color);
+}
+
+/* Étiquette encadrée ("Ignis", "Striker DPS") */
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border-strong);
+  padding: 4px 9px;
+  color: var(--color-text-soft);
+}
+
+/* ----- Grilles de cartes et bloc vide (listes et favoris) -----
+   Ici car chaque page est chargée à part : son CSS n'est pas toujours là pour une autre. */
+
+/* 160px min, au moins 2 colonnes sur mobile */
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, calc(50% - 7px)), 1fr));
+  gap: 14px;
+}
+
+.entry-grid--contain {
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, calc(50% - 7px)), 1fr));
+}
+
+.entry-grid--portrait {
+  grid-template-columns: repeat(auto-fill, minmax(min(138px, calc(50% - 7px)), 1fr));
+}
+
+.entry-grid--tile {
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+}
+
+.empty-state {
+  border: 1px dashed var(--color-border-strong);
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.empty-state__title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.empty-state__text {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.empty-state__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  background: transparent;
+  border: 1px solid var(--color-separator);
+  border-radius: 2px;
+  color: var(--color-text);
+  font: 700 14px var(--font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.empty-state__button:hover {
+  background-color: rgba(236, 234, 228, 0.08);
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* ----- Tableau qui devient une liste de cartes sur téléphone -----
+   Vrai <table> avec rôles ARIA, et le nom de la colonne dans data-label. */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+
+.data-table code {
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+/* Sous 640px : chaque ligne devient une carte, le HTML reste un tableau */
+@media (max-width: 639px) {
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+  }
+
+  /* Caché à l'écran mais pas en display: none : le lecteur d'écran s'en sert */
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .data-table tr {
+    border: 1px solid var(--color-border);
+  }
+
+  .data-table tr + tr {
+    margin-top: 12px;
+  }
+
+  .data-table td {
+    border: none;
+  }
+
+  .data-table td + td {
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Nom de la colonne devant la valeur. / "" : le lecteur d'écran ne le relit pas
+     (la première ligne sert aux anciens navigateurs). */
+  .data-table td::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* pas de titre vide (cellule « Edit ») */
+  .data-table td:not([data-label])::before {
+    content: none;
+  }
+}

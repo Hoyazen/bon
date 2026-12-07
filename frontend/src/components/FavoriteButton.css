@@ -1,0 +1,37 @@
+/* Bouton favori : un .tag-badge cliquable (pas dans la maquette) */
+
+.favorite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Un <button> ne reprend pas la police tout seul ; align-self : il ne s'étire pas */
+.favorite-button {
+  align-self: flex-start;
+  gap: 6px;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.favorite-button:hover {
+  border-color: var(--color-border-hover);
+}
+
+/* En favori : étoile pleine, bordure orange */
+.favorite-button[aria-pressed='true'] {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.favorite-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.favorite__error {
+  font-size: 13px;
+  color: var(--color-error);
+}

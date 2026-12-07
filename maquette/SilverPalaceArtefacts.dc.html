@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Artefacts – Silver Palace – Gamebase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0D10}
+a{color:#ECEAE4;text-decoration:none}a:hover{color:#ffffff}
+.gb-hero{background-image:linear-gradient(90deg,#0C0D10 0%,rgba(12,13,16,.86) 38%,rgba(12,13,16,.2) 75%,rgba(12,13,16,.55) 100%),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:70% 30%}
+.gb-sp{background-image:linear-gradient(0deg,rgba(12,13,16,.92) 0%,rgba(12,13,16,0) 55%),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:center 35%}
+.gb-gi{background-image:linear-gradient(0deg,rgba(12,13,16,.95) 0%,rgba(12,13,16,.4) 60%),url(/_blob/2754b867e4d5cebf5035fdddd2fff2cd);background-size:cover;background-position:center;filter:grayscale(1)}
+.gb-thumb-sp{background-image:url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:45% 40%}
+.gb-thumb-gi{background-image:url(/_blob/2754b867e4d5cebf5035fdddd2fff2cd);background-size:cover;background-position:center;filter:grayscale(1)}
+.gb-row:hover{background:#14151A}
+.gb-tile:hover .gb-arrow{transform:translateX(4px)}
+.gb-arrow{transition:transform .2s ease}
+.gb-top{position:sticky;top:0;z-index:20;background:#0C0D10}
+@media (min-width: 792px){.gb-side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto}}
+.gb-guide-1{background-image:url(/_blob/c75775cc50c410fab130bea4101de05f);background-size:cover;background-position:center 30%}
+.gb-guide-2{background-image:linear-gradient(0deg,rgba(12,13,16,.6),rgba(12,13,16,0)),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:30% 40%}
+.gb-guide-3{background-image:linear-gradient(0deg,rgba(12,13,16,.6),rgba(12,13,16,0)),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:80% 60%}
+.gb-game-banner{background-image:linear-gradient(0deg,rgba(12,13,16,.55),rgba(12,13,16,.55)),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:45% 35%}
+.gb-db{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gb-btn-acc,.gb-btn-ghost,.gb-btn-discord,.gb-icon-btn,.gb-nav,.gb-list-link,.gb-card,.gb-tab{transition:background-color .15s ease,color .15s ease,border-color .15s ease,filter .15s ease}
+.gb-btn-acc:hover,.gb-feature:hover .gb-btn-acc{filter:brightness(1.12)}
+.gb-btn-ghost:hover{background-color:rgba(236,234,228,0.08) !important;border-color:#ECEAE4 !important;color:#ECEAE4 !important}
+.gb-btn-discord:hover{filter:brightness(1.12)}
+.gb-icon-btn:hover{background-color:#1C1D24 !important;color:#ffffff !important}
+.gb-nav{color:#A3A3AC !important}.gb-nav:hover{color:#ECEAE4 !important}.gb-nav[aria-current="page"]{color:var(--acc) !important}
+.gb-list-link:hover{background-color:#15161B}
+.gb-card:hover{border-color:#3A3C46 !important;background-color:#15161B !important}
+footer a:hover{color:#ECEAE4 !important}
+.gb-sechead{flex-wrap:wrap}
+@media (max-width: 640px){.gb-sechead .gb-secline{display:none}.gb-sechead .gb-seclink{flex-basis:100%;padding-bottom:0 !important}}
+.gb-search::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.gb-filters{display:flex;flex-wrap:wrap;gap:16px 36px}
+.gb-fgroup{display:flex;align-items:center;gap:12px}
+@media (max-width: 1180px){.gb-filters{flex-direction:column;gap:18px}.gb-fgroup{flex-direction:column;align-items:flex-start;gap:8px}}
+.gb-crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width: 791px){.gb-wordmark{display:none}.gb-topicons{display:none !important}.gb-side-icons{display:flex !important}}
+.gb-burger{display:none !important}
+@media (max-width: 791px){.gb-side{position:sticky;top:0;z-index:40;height:auto;flex-basis:100% !important}.gb-side:not(.gb-open) > *:not(.gb-side-head){display:none !important}.gb-side:not(.gb-open){border-bottom:0}.gb-side.gb-open{position:fixed;inset:0;height:100vh;height:100dvh;overflow-y:auto;z-index:60;border-right:0 !important}.gb-side-head{flex-shrink:0;background:#0C0D10}.gb-burger{display:flex !important}.gb-side.gb-open .gb-nav{font-size:18px !important;padding:14px 10px !important}}
+.gb-tab[aria-selected="false"]:hover{color:#ECEAE4 !important}
+a img{transition:transform .35s ease}
+a:not([aria-label]):hover img:not(.gb-nozoom){transform:scale(1.06)}
+.gb-game-bg{opacity:.55;transition:transform .45s ease,opacity .45s ease}
+.gb-game:hover .gb-game-bg{opacity:.95;transform:scale(1.06)}
+</style>
+</helmet>
+<div style="--acc: {{accent}}; min-height: 100vh; background: #0C0D10; color: #ECEAE4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <!-- ============ LEFT SIDEBAR (game) ============ -->
+  <aside class="gb-side {{menuCls}}" style="flex: 1 1 232px; max-width: 100%; background: #0C0D10; border-right: 1px solid #22242B; box-sizing: border-box; display: flex; flex-direction: column">
+    <div class="gb-side-head" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 72px; box-sizing: border-box; padding: 0 12px 0 22px; border-bottom: 1px solid #22242B">
+      <a href="Main.dc.html" aria-label="Gamebase home" style="display: flex; align-items: center; gap: 12px">
+        <img src="/_blob/c8692460d888a25c5444512692a70cd6" alt="" style="width: 30px; height: 27px; object-fit: contain">
+        <span class="gb-wordmark" style="font-weight: 800; font-size: 19px; letter-spacing: -0.02em">GAMEBASE</span>
+      </a>
+      <div class="gb-side-icons" style="display: none; align-items: center; gap: 6px">
+      <a href="#" aria-label="Join our Discord" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"></path></svg>
+      </a>
+      <a href="Auth.dc.html" aria-label="Account" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; background: transparent; border: 0; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 9a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-4Z" clip-rule="evenodd"></path></svg>
+      </a>
+      <button type="button" aria-label="Language: English" class="gb-icon-btn" style="height: 28px; padding: 0 8px; background: transparent; color: #A3A3AC; border: 1px solid #2C2E36; border-radius: 2px; font: 700 11px 'Inter Tight', sans-serif; letter-spacing: 0.1em; cursor: pointer">EN</button>
+      <button type="button" class="gb-icon-btn gb-burger" aria-label="{{menuLabel}}" aria-expanded="{{menuExp}}" onClick="{{toggleMenu}}" style="width: 40px; height: 40px; border-radius: 2px; background: transparent; border: 0; color: #ECEAE4; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <sc-if value="{{isMenuClosed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"></path></svg></sc-if>
+        <sc-if value="{{isMenuOpen}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg></sc-if>
+      </button>
+    </div>
+    </div>
+
+    <a href="SilverPalace.dc.html" aria-label="Silver Palace home" class="gb-game-banner" style="height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0 22px; box-sizing: border-box; border-bottom: 1px solid #22242B">
+      <img src="/_blob/5c244577d8c2cb19141d3ec56c305ee0" alt="Silver Palace" style="width: 100%; max-width: 180px; max-height: 64px; object-fit: contain">
+    </a>
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 6px; padding: 14px 22px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8C8C96">
+      
+      All games
+    </a>
+
+    <nav aria-label="Silver Palace" style="display: flex; flex-direction: column; padding: 8px 12px 18px; gap: 2px">
+      <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96; padding: 10px 10px 6px">Database</span>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+        <a href="{{n.href}}" class="gb-nav" aria-current="{{n.cur}}" style="display: flex; align-items: center; justify-content: space-between; padding: 10px; font-size: 15px; font-weight: {{n.weight}}; color: {{n.color}}">
+          <span>{{n.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <!-- Top bar -->
+    <div class="gb-top" style="height: 72px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(20px, 4vw, 40px); border-bottom: 1px solid #22242B">
+      <span class="gb-crumb" style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8C8C96"><a href="Main.dc.html" style="color: #8C8C96">Gamebase</a> <span style="color: #4A4B53">/</span> <a href="SilverPalace.dc.html" style="color: #8C8C96">Silver Palace</a> <span style="color: #4A4B53">/</span> <span style="color: #ECEAE4">Artefacts</span></span>
+      <div class="gb-topicons" style="display: flex; align-items: center; gap: 10px">
+        <a href="#" aria-label="Join our Discord" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"></path></svg>
+        </a>
+        <a href="Auth.dc.html" aria-label="Account" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; background: transparent; border: 0; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 9a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-4Z" clip-rule="evenodd"></path></svg>
+        </a>
+        <button type="button" aria-label="Language: English" class="gb-icon-btn" style="height: 28px; padding: 0 8px; background: transparent; color: #A3A3AC; border: 1px solid #2C2E36; border-radius: 2px; font: 700 11px 'Inter Tight', sans-serif; letter-spacing: 0.1em; cursor: pointer">EN</button>
+      </div>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <section class="gb-hero" style="min-height: 260px; border-bottom: 1px solid #22242B; display: flex; align-items: flex-end; padding: 48px clamp(20px, 4vw, 40px) 36px; box-sizing: border-box">
+      <div style="flex: 1; container-type: inline-size; display: flex; flex-direction: column; gap: 16px; max-width: 640px; min-width: 0">
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}">
+          <span aria-hidden="true" style="width: 28px; height: 2px; background: {{accent}}"></span>
+          Silver Palace
+        </span>
+        <h1 style="margin: 0; font-size: clamp(30px, 12.5cqi, 88px); line-height: 0.88; overflow-wrap: anywhere; font-weight: 900; letter-spacing: -0.055em; text-transform: uppercase">Artefacts<span style="color: {{accent}}">.</span></h1>
+        <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #C9C8C2">Every Silver Palace artefact and what it does. Search by name to find the right one for your team.</p>
+      </div>
+    </section>
+
+    <div style="width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 40px) 72px; display: flex; flex-direction: column; gap: 56px">
+
+      <!-- FILTERS + GRID -->
+      <section style="display: flex; flex-direction: column; gap: 20px">
+        <div style="border: 1px solid #22242B; background: #0F1014; display: flex; flex-direction: column">
+          <div style="padding: 16px 18px">
+            <label style="max-width: 420px; display: flex; align-items: center; gap: 10px; border: 1px solid #2C2E36; padding: 0 6px 0 12px; height: 44px; box-sizing: border-box">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C8C96" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search an artefact</span>
+              <input class="gb-search" type="search" value="{{q}}" onChange="{{onSearch}}" placeholder="Search an artefact…" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #ECEAE4; font: 500 14px 'Inter Tight', sans-serif">
+              <sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="gb-icon-btn" onClick="{{clearSearch}}" aria-label="Clear search" style="width: 32px; height: 32px; flex-shrink: 0; background: transparent; border: 0; border-radius: 2px; color: #A3A3AC; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg>
+                </button>
+              </sc-if>
+            </label>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 40px">
+          <span style="font-size: 14px; color: #A3A3AC"><span style="color: #ECEAE4; font-weight: 700">{{count}}</span> of {{total}} artefacts</span>
+          <sc-if value="{{isFiltered}}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="gb-btn-ghost" onClick="{{reset}}" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: transparent; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 700 12px 'Inter Tight', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg>
+              Reset filters
+            </button>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{hasResults}}" hint-placeholder-val="{{ true }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 14px">
+            <sc-for list="{{shown}}" as="a" hint-placeholder-count="12">
+              <a href="{{a.href}}" class="gb-tile gb-card" style="display: flex; align-items: center; gap: 18px; padding: 14px 18px 14px 14px; border: 1px solid #22242B; background: #111216">
+                <div style="width: 88px; height: 88px; flex-shrink: 0; background: #18191F; display: flex; align-items: center; justify-content: center; overflow: hidden">
+                  <img src="{{a.img}}" alt="" style="width: 76px; height: 76px; object-fit: contain">
+                </div>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; text-transform: uppercase">{{a.name}}</span>
+                  <span style="font-size: 14px; line-height: 1.45; color: #8C8C96">[Short effect description]</span>
+                </div>
+                
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px dashed #2C2E36; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+            <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase">No artefact found</span>
+            <span style="font-size: 15px; color: #A3A3AC">Try another filter or reset the search.</span>
+            <button type="button" class="gb-btn-ghost" onClick="{{reset}}" style="min-height: 44px; padding: 0 20px; background: transparent; border: 1px solid #4A4B53; color: #ECEAE4; font: 700 14px 'Inter Tight', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Reset filters</button>
+          </div>
+        </sc-if>
+      </section>
+
+      <!-- COMMUNITY STRIP -->
+      <section style="border: 1px solid #2C2E36; background: #111216; padding: clamp(22px, 4vw, 32px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+          <span style="font-size: clamp(26px, 4vw, 34px); line-height: 0.95; font-weight: 900; letter-spacing: -0.045em; text-transform: uppercase">Play Silver Palace with us<span style="color: {{accent}}">.</span></span>
+          <span style="font-size: 15px; color: #A3A3AC">Create an account or join the Discord to share teams and tips.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="Auth.dc.html"</a>
+          <a href="#" class="gb-btn-discord" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: #5865F2; color: #ffffff; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"></path></svg> Discord</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="margin-top: auto; border-top: 1px solid #22242B; padding: 48px clamp(20px, 4vw, 40px) 28px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+        <div style="flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
+          <a href="Main.dc.html" aria-label="Gamebase home" style="display: flex; align-items: center; gap: 12px">
+            <img src="/_blob/c8692460d888a25c5444512692a70cd6" alt="" style="width: 30px; height: 27px; object-fit: contain">
+            <span style="font-weight: 800; font-size: 19px; letter-spacing: -0.02em">GAMEBASE</span>
+          </a>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A3A3AC">Characters, stats, builds, guides and tier lists for every game.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96">Games</span>
+            <a href="SilverPalace.dc.html" style="font-size: 14px; color: #A3A3AC">Silver Palace</a>
+            <span style="font-size: 14px; color: #A3A3AC; color: #8C8C96">Genshin Impact · Soon</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96">Gamebase</span>
+            <a href="#" style="font-size: 14px; color: #A3A3AC">About</a>
+            <a href="#" style="font-size: 14px; color: #A3A3AC">Contact</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96">Community</span>
+            <a href="#" style="font-size: 14px; color: #A3A3AC">Discord</a>
+            <a href="Auth.dc.html" style="font-size: 14px; color: #A3A3AC">Create an account</a>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 20px; border-top: 1px solid #22242B; font-size: 13px; color: #8C8C96">
+        <span>© 2026 Gamebase — gamebase.me</span>
+        <span>Fan-made. Not affiliated with any game publisher.</span>
+      </div>
+    </footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF6B2C","options":["#FF6B2C","#F2B84B","#8B93FF","#E8E4DA"]},"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { q: '' }; }
+renderVals() {
+const o = this._rv();
+const open = !!(this.state && this.state.menuOpen);
+return Object.assign(o, { menuCls: open ? 'gb-open' : '', menuExp: open ? 'true' : 'false', menuLabel: open ? 'Close menu' : 'Open menu', isMenuOpen: open, isMenuClosed: !open, toggleMenu: () => this.setState({ ...(this.state || {}), menuOpen: !open }) });
+}
+_rv() {
+const accent = this.props.accent ?? '#FF6B2C';
+const B = (id) => '/_blob/' + id;
+const nav = [['Home','SilverPalace.dc.html'],['Characters','SilverPalaceCharacters.dc.html'],['Tier list','SilverPalaceTierList.dc.html'],['Weapons','SilverPalaceWeapons.dc.html'],['Artefacts','SilverPalaceArtefacts.dc.html'],['Epiphanies','SilverPalaceEpiphanies.dc.html'],['Catalysts','SilverPalaceCatalysts.dc.html'],['Guides','#']].map(([label,href],i) => ({ label, href, active: i === 4, cur: i === 4 ? 'page' : 'false', weight: i === 4 ? 700 : 500, color: i === 4 ? '#ECEAE4' : '#A3A3AC' }));
+const artefacts = [
+['City Grime Alliance','6030b54308a5d1af638d8ffedd90b0e2'],['Cogs of the City','de8dd80e351254890d631fd4de8279ab'],['Elitism','66fe038590576f3a03ea5b236977b048'],
+['Embers and Flame','0ef3f23939db0ed9a60223af732ece37'],['Hey, Jack','a351f6c6022d83b63e179e9a86e53ff2'],['Hippocratic Oath','b0ba9f111c7be7398d5288fe0a02dce5'],
+['Illusion of Life','666bd17e21c151bc39c5e4d41378764e'],['Queen\'s Divine Right','fb0a71420574eb5fe4adc9ae079fe8c0'],['Retainer\'s Code','d086a2f4b20625589083bee8d1bca679'],
+['The Hunter and the Hunted','163cc51579a4415f21b4591107b5383b'],['The Pre-Argent Light','bccf2711b16dbd7a3878bce41b0a7dfa'],['To Serve and Protect','61c4c2d429f5f15a7171d8e6e6f02565']
+].map(([name,id]) => ({ name, href: name === 'City Grime Alliance' ? 'SilverPalaceCityGrime.dc.html' : '#', img: B(id) }));
+const q = this.state.q;
+const query = q.trim().toLowerCase();
+const shown = artefacts.filter(a => !query || a.name.toLowerCase().includes(query));
+return {
+accent, nav, q, shown, total: artefacts.length,
+count: shown.length, hasResults: shown.length > 0, noResults: shown.length === 0,
+hasQuery: q.length > 0, isFiltered: q.length > 0,
+clearSearch: () => this.setState({ q: '' }),
+onSearch: (e) => this.setState({ q: e.target.value }),
+reset: () => this.setState({ q: '' })
+};
+}
+}
+</script>
+</body>
+</html>

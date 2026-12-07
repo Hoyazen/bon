@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in – Gamebase</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0D10}
+a{color:#ECEAE4;text-decoration:none}a:hover{color:#ffffff}
+.gb-hero{background-image:linear-gradient(90deg,#0C0D10 0%,rgba(12,13,16,.86) 38%,rgba(12,13,16,.2) 75%,rgba(12,13,16,.55) 100%),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:70% 30%}
+.gb-sp{background-image:linear-gradient(0deg,rgba(12,13,16,.92) 0%,rgba(12,13,16,0) 55%),url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:center 35%}
+.gb-gi{background-image:linear-gradient(0deg,rgba(12,13,16,.95) 0%,rgba(12,13,16,.4) 60%),url(/_blob/2754b867e4d5cebf5035fdddd2fff2cd);background-size:cover;background-position:center;filter:grayscale(1)}
+.gb-thumb-sp{background-image:url(/_blob/210c8a2cd1a71bc2b44173454751326d);background-size:cover;background-position:45% 40%}
+.gb-thumb-gi{background-image:url(/_blob/2754b867e4d5cebf5035fdddd2fff2cd);background-size:cover;background-position:center;filter:grayscale(1)}
+.gb-row:hover{background:#14151A}
+.gb-tile:hover .gb-arrow{transform:translateX(4px)}
+.gb-arrow{transition:transform .2s ease}
+.gb-top{position:sticky;top:0;z-index:20;background:#0C0D10}
+@media (min-width: 792px){.gb-side{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto}}
+.gb-btn-acc,.gb-btn-ghost,.gb-btn-discord,.gb-icon-btn,.gb-nav,.gb-list-link,.gb-card,.gb-tab{transition:background-color .15s ease,color .15s ease,border-color .15s ease,filter .15s ease}
+.gb-btn-acc:hover,.gb-feature:hover .gb-btn-acc{filter:brightness(1.12)}
+.gb-btn-ghost:hover{background-color:rgba(236,234,228,0.08) !important;border-color:#ECEAE4 !important;color:#ECEAE4 !important}
+.gb-btn-discord:hover{filter:brightness(1.12)}
+.gb-icon-btn:hover{background-color:#1C1D24 !important;color:#ffffff !important}
+.gb-nav{color:#A3A3AC !important}.gb-nav:hover{color:#ECEAE4 !important}.gb-nav[aria-current="page"]{color:var(--acc) !important}
+.gb-list-link:hover{background-color:#15161B}
+.gb-card:hover{border-color:#3A3C46 !important;background-color:#15161B !important}
+footer a:hover{color:#ECEAE4 !important}
+.gb-sechead{flex-wrap:wrap}
+@media (max-width: 640px){.gb-sechead .gb-secline{display:none}.gb-sechead .gb-seclink{flex-basis:100%;padding-bottom:0 !important}}
+.gb-crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width: 791px){.gb-wordmark{display:none}.gb-topicons{display:none !important}.gb-side-icons{display:flex !important}}
+.gb-burger{display:none !important}
+@media (max-width: 791px){.gb-side{position:sticky;top:0;z-index:40;height:auto;flex-basis:100% !important}.gb-side:not(.gb-open) > *:not(.gb-side-head){display:none !important}.gb-side:not(.gb-open){border-bottom:0}.gb-side.gb-open{position:fixed;inset:0;height:100vh;height:100dvh;overflow-y:auto;z-index:60;border-right:0 !important}.gb-side-head{flex-shrink:0;background:#0C0D10}.gb-burger{display:flex !important}.gb-side.gb-open .gb-nav{font-size:18px !important;padding:14px 10px !important}}
+.gb-input:focus{border-color:var(--acc) !important}
+.gb-input::placeholder{color:#5C5E68}
+@media (max-width: 791px){.gb-auth-visual{min-height:220px !important}}
+.gb-tab[aria-selected="false"]:hover{color:#ECEAE4 !important}
+a img{transition:transform .35s ease}
+a:not([aria-label]):hover img:not(.gb-nozoom){transform:scale(1.06)}
+.gb-game-bg{opacity:.55;transition:transform .45s ease,opacity .45s ease}
+.gb-game:hover .gb-game-bg{opacity:.95;transform:scale(1.06)}
+</style>
+</helmet>
+<div style="--acc: {{accent}}; min-height: 100vh; background: #0C0D10; color: #ECEAE4; font-family: 'Inter Tight', Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <!-- ============ LEFT SIDEBAR ============ -->
+  <aside class="gb-side {{menuCls}}" style="flex: 1 1 232px; max-width: 100%; background: #0C0D10; border-right: 1px solid #22242B; box-sizing: border-box; display: flex; flex-direction: column">
+    <div class="gb-side-head" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 72px; box-sizing: border-box; padding: 0 12px 0 22px; border-bottom: 1px solid #22242B">
+    <a href="#" aria-label="Gamebase home" style="display: flex; align-items: center; gap: 12px">
+        <img src="/_blob/c8692460d888a25c5444512692a70cd6" alt="" style="width: 30px; height: 27px; object-fit: contain">
+        <span class="gb-wordmark" style="font-weight: 800; font-size: 19px; letter-spacing: -0.02em">GAMEBASE</span>
+      </a>
+      <div class="gb-side-icons" style="display: none; align-items: center; gap: 6px">
+      <a href="#" aria-label="Join our Discord" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"></path></svg>
+      </a>
+      <a href="Auth.dc.html" aria-label="Account" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; background: transparent; border: 0; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 9a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-4Z" clip-rule="evenodd"></path></svg>
+      </a>
+      <button type="button" aria-label="Language: English" class="gb-icon-btn" style="height: 28px; padding: 0 8px; background: transparent; color: #A3A3AC; border: 1px solid #2C2E36; border-radius: 2px; font: 700 11px 'Inter Tight', sans-serif; letter-spacing: 0.1em; cursor: pointer">EN</button>
+      <button type="button" class="gb-icon-btn gb-burger" aria-label="{{menuLabel}}" aria-expanded="{{menuExp}}" onClick="{{toggleMenu}}" style="width: 40px; height: 40px; border-radius: 2px; background: transparent; border: 0; color: #ECEAE4; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+        <sc-if value="{{isMenuClosed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"></path></svg></sc-if>
+        <sc-if value="{{isMenuOpen}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6"></path></svg></sc-if>
+      </button>
+    </div>
+    </div>
+
+    <nav aria-label="Main" style="display: flex; flex-direction: column; padding: 18px 12px; gap: 2px">
+      <a href="Main.dc.html" class="gb-nav" style="display: flex; align-items: center; justify-content: space-between; padding: 11px 10px; font-weight: 700; font-size: 15px">
+        <span>Home</span>
+      </a>
+      <a href="#" class="gb-nav" style="display: flex; align-items: center; justify-content: space-between; padding: 11px 10px; font-weight: 500; font-size: 15px; color: #A3A3AC">
+        <span>All games</span>
+        <span style="font-size: 12px; color: #8C8C96">02</span>
+      </a>
+    </nav>
+
+    <div style="display: flex; flex-direction: column; padding: 0 12px 18px; gap: 4px">
+      <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96; padding: 8px 10px">Games</span>
+      <a href="SilverPalace.dc.html" class="gb-nav" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; font-size: 15px; font-weight: 600">
+        <div class="gb-thumb-sp" style="width: 34px; height: 34px; border-radius: 2px; flex-shrink: 0"></div>
+        <span style="flex: 1">Silver Palace</span>
+        
+      </a>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; font-size: 15px; font-weight: 500; color: #8C8C96">
+        <div class="gb-thumb-gi" style="width: 34px; height: 34px; border-radius: 2px; flex-shrink: 0; opacity: 0.6"></div>
+        <span style="flex: 1">Genshin Impact</span>
+        <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Soon</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; padding: 0 12px 18px; gap: 2px">
+      <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96; padding: 8px 10px">Gamebase</span>
+      <a href="#" class="gb-nav" style="padding: 9px 10px; font-size: 15px; color: #A3A3AC">About</a>
+      <a href="#" class="gb-nav" style="padding: 9px 10px; font-size: 15px; color: #A3A3AC">Contact</a>
+    </div>
+
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+
+    <!-- Top bar -->
+    <div class="gb-top" style="height: 72px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(20px, 4vw, 40px); border-bottom: 1px solid #22242B">
+      <span class="gb-crumb" style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8C8C96"><a href="Main.dc.html" style="color: #8C8C96">Gamebase</a> <span style="color: #4A4B53">/</span> <span style="color: #ECEAE4">{{crumb}}</span></span>
+      <div class="gb-topicons" style="display: flex; align-items: center; gap: 10px">
+        <a href="#" aria-label="Join our Discord" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"></path></svg>
+        </a>
+        <a href="Auth.dc.html" aria-label="Account" class="gb-icon-btn" style="width: 40px; height: 40px; border-radius: 2px; background: transparent; border: 0; color: #ECEAE4; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 9a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-4Z" clip-rule="evenodd"></path></svg>
+        </a>
+        <button type="button" aria-label="Language: English" class="gb-icon-btn" style="height: 28px; padding: 0 8px; background: transparent; color: #A3A3AC; border: 1px solid #2C2E36; border-radius: 2px; font: 700 11px 'Inter Tight', sans-serif; letter-spacing: 0.1em; cursor: pointer">EN</button>
+      </div>
+    </div>
+
+    <!-- AUTH -->
+    <section style="flex: 1; display: flex; align-items: stretch; justify-content: center; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px); box-sizing: border-box">
+      <div style="width: 100%; max-width: 1080px; display: flex; flex-wrap: wrap; border: 1px solid #22242B; background: #0F1014">
+
+        <!-- Visual side -->
+        <div class="gb-auth-visual" style="flex: 1 1 380px; min-height: 280px; position: relative; overflow: hidden; display: flex; align-items: flex-end">
+          <div class="gb-hero" aria-hidden="true" style="position: absolute; inset: 0"></div>
+          <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,13,16,0.95) 0%, rgba(12,13,16,0.35) 60%, rgba(12,13,16,0.2) 100%)"></div>
+          <div style="position: relative; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 18px; container-type: inline-size; width: 100%; box-sizing: border-box">
+            <img src="/_blob/c8692460d888a25c5444512692a70cd6" alt="" style="width: 40px; height: 36px; object-fit: contain">
+            <span style="font-size: clamp(30px, 11cqi, 52px); line-height: 0.92; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase">Make Gamebase<br>yours<span style="color: {{accent}}">.</span></span>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #C9C8C2">
+              <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 6px; height: 6px; background: {{accent}}; flex-shrink: 0"></span>Save your favourite games</span>
+              <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 6px; height: 6px; background: {{accent}}; flex-shrink: 0"></span>Bookmark characters &amp; guides</span>
+              <span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 6px; height: 6px; background: {{accent}}; flex-shrink: 0"></span>Get notified of updates</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form side -->
+        <div style="flex: 1 1 380px; min-width: 0; padding: clamp(24px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+          <div role="tablist" aria-label="Account" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #22242B">
+            <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+              <button type="button" role="tab" class="gb-tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 52px; background: transparent; border: 0; border-bottom: 2px solid {{t.border}}; margin-bottom: -1px; color: {{t.color}}; font: 800 14px 'Inter Tight', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">{{t.label}}</button>
+            </sc-for>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <h1 style="margin: 0; font-size: clamp(28px, 4vw, 36px); line-height: 1; font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase">{{title}}</h1>
+            <span style="font-size: 15px; color: #A3A3AC">{{subtitle}}</span>
+          </div>
+
+          <a href="#" class="gb-btn-discord" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; background: #5865F2; color: #ffffff; font-weight: 800; font-size: 15px; letter-spacing: 0.02em"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"></path></svg> Continue with Discord</a>
+
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8C8C96">
+            <span aria-hidden="true" style="flex: 1; height: 1px; background: #22242B"></span>or with email<span aria-hidden="true" style="flex: 1; height: 1px; background: #22242B"></span>
+          </div>
+
+          <!-- LOG IN -->
+          <sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{prevent}}" style="display: flex; flex-direction: column; gap: 18px">
+              <div>
+                <label for="li-email" style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A3AC; margin-bottom: 8px">Email</label>
+                <input id="li-email" class="gb-input" type="email" placeholder="you@example.com" autocomplete="email" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; background: #0C0D10; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 500 15px 'Inter Tight', sans-serif; outline: none">
+              </div>
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px">
+                  <label for="li-pass" style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A3AC; margin-bottom: 8px; margin-bottom: 0">Password</label>
+                  <a href="#" style="font-size: 13px; color: #A3A3AC">Forgot password?</a>
+                </div>
+                <input id="li-pass" class="gb-input" type="password" placeholder="••••••••" autocomplete="current-password" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; background: #0C0D10; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 500 15px 'Inter Tight', sans-serif; outline: none">
+              </div>
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C9C8C2; cursor: pointer">
+                <input type="checkbox" style="width: 18px; height: 18px; accent-color: {{accent}}; margin: 0">Remember me
+              </label>
+              <button type="submit" class="gb-btn-acc" style="min-height: 50px; background: {{accent}}; color: #0C0D10; border: 0; border-radius: 2px; font: 800 15px 'Inter Tight', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Log in</button>
+            </form>
+          </sc-if>
+
+          <!-- SIGN UP -->
+          <sc-if value="{{isSignup}}" hint-placeholder-val="{{ false }}">
+            <form onSubmit="{{prevent}}" style="display: flex; flex-direction: column; gap: 18px">
+              <div>
+                <label for="su-name" style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A3AC; margin-bottom: 8px">Username</label>
+                <input id="su-name" class="gb-input" type="text" placeholder="Your pseudo" autocomplete="username" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; background: #0C0D10; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 500 15px 'Inter Tight', sans-serif; outline: none">
+              </div>
+              <div>
+                <label for="su-email" style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A3AC; margin-bottom: 8px">Email</label>
+                <input id="su-email" class="gb-input" type="email" placeholder="you@example.com" autocomplete="email" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; background: #0C0D10; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 500 15px 'Inter Tight', sans-serif; outline: none">
+              </div>
+              <div>
+                <label for="su-pass" style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A3AC; margin-bottom: 8px">Password</label>
+                <input id="su-pass" class="gb-input" type="password" placeholder="At least 8 characters" autocomplete="new-password" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; background: #0C0D10; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 500 15px 'Inter Tight', sans-serif; outline: none">
+              </div>
+              <div>
+                <label for="su-pass2" style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A3A3AC; margin-bottom: 8px">Confirm password</label>
+                <input id="su-pass2" class="gb-input" type="password" placeholder="Repeat your password" autocomplete="new-password" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; background: #0C0D10; border: 1px solid #2C2E36; border-radius: 2px; color: #ECEAE4; font: 500 15px 'Inter Tight', sans-serif; outline: none">
+              </div>
+              <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: #C9C8C2; cursor: pointer">
+                <input type="checkbox" style="width: 18px; height: 18px; accent-color: {{accent}}; margin: 2px 0 0; flex-shrink: 0">
+                <span>I agree to the <a href="#" style="color: #ECEAE4; text-decoration: underline">Terms</a> and <a href="#" style="color: #ECEAE4; text-decoration: underline">Privacy Policy</a></span>
+              </label>
+              <button type="submit" class="gb-btn-acc" style="min-height: 50px; background: {{accent}}; color: #0C0D10; border: 0; border-radius: 2px; font: 800 15px 'Inter Tight', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer">Create account</button>
+            </form>
+          </sc-if>
+
+          <span style="font-size: 14px; color: #A3A3AC; text-align: center">{{switchText}} <button type="button" onClick="{{switchMode}}" style="background: none; border: 0; padding: 0; color: #ECEAE4; font: 700 14px 'Inter Tight', sans-serif; text-decoration: underline; cursor: pointer">{{switchCta}}</button></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="margin-top: auto; border-top: 1px solid #22242B; padding: 48px clamp(20px, 4vw, 40px) 28px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+        <div style="flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
+          <a href="#" aria-label="Gamebase home" style="display: flex; align-items: center; gap: 12px">
+            <img src="/_blob/c8692460d888a25c5444512692a70cd6" alt="" style="width: 30px; height: 27px; object-fit: contain">
+            <span style="font-weight: 800; font-size: 19px; letter-spacing: -0.02em">GAMEBASE</span>
+          </a>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #A3A3AC">Characters, stats, builds, guides and tier lists for every game.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px 64px">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96">Games</span>
+            <a href="SilverPalace.dc.html" style="font-size: 14px; color: #A3A3AC">Silver Palace</a>
+            <span style="font-size: 14px; color: #A3A3AC; color: #8C8C96">Genshin Impact · Soon</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96">Gamebase</span>
+            <a href="#" style="font-size: 14px; color: #A3A3AC">About</a>
+            <a href="#" style="font-size: 14px; color: #A3A3AC">Contact</a>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #8C8C96">Community</span>
+            <a href="#" style="font-size: 14px; color: #A3A3AC">Discord</a>
+            <a href="Auth.dc.html" style="font-size: 14px; color: #A3A3AC">Create an account</a>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 20px; border-top: 1px solid #22242B; font-size: 13px; color: #8C8C96">
+        <span>© 2026 Gamebase — gamebase.me</span>
+        <span>Fan-made. Not affiliated with any game publisher.</span>
+      </div>
+    </footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF6B2C","options":["#FF6B2C","#F2B84B","#8B93FF","#E8E4DA"]},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { mode: 'login' }; }
+renderVals() {
+const o = this._rv();
+const open = !!(this.state && this.state.menuOpen);
+return Object.assign(o, { menuCls: open ? 'gb-open' : '', menuExp: open ? 'true' : 'false', menuLabel: open ? 'Close menu' : 'Open menu', isMenuOpen: open, isMenuClosed: !open, toggleMenu: () => this.setState({ ...(this.state || {}), menuOpen: !open }) });
+}
+_rv() {
+const accent = this.props.accent ?? '#FF6B2C';
+const mode = this.state.mode, login = mode === 'login';
+const tabs = [['login','Log in'],['signup','Sign up']].map(([id,label]) => {
+const on = mode === id;
+return { label, sel: on ? 'true' : 'false', color: on ? accent : '#8C8C96', border: on ? accent : 'transparent', pick: () => this.setState({ mode: id }) };
+});
+return {
+accent, tabs, isLogin: login, isSignup: !login,
+crumb: login ? 'Log in' : 'Sign up',
+title: login ? 'Welcome back' : 'Create your account',
+subtitle: login ? 'Log in to find your saved games and bookmarks.' : 'Free, and only takes a minute.',
+switchText: login ? 'No account yet?' : 'Already have an account?',
+switchCta: login ? 'Sign up' : 'Log in',
+switchMode: () => this.setState({ mode: login ? 'signup' : 'login' }),
+prevent: (e) => e.preventDefault()
+};
+}
+}
+</script>
+</body>
+</html>

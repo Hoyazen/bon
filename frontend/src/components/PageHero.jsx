@@ -1,0 +1,21 @@
+import HeroBackground from './HeroBackground.jsx'
+import './PageHero.css'
+
+// En-tête des pages de liste.
+function PageHero({ eyebrow, title, intro, banner }) {
+  return (
+    <section className="page-hero hero-banner">
+      <HeroBackground image={banner} />
+      <div className="page-hero__content">
+        <span className="eyebrow">{eyebrow}</span>
+        <h1 className="page-hero__title">
+          {title}
+          <span className="page-hero__dot" aria-hidden="true">.</span>
+        </h1>
+        {intro && <p className="page-hero__intro">{intro}</p>}
+      </div>
+    </section>
+  )
+}
+
+export default PageHero

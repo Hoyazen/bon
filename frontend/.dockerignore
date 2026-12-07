@@ -1,0 +1,8 @@
+# node_modules est réinstallé dans l'image (ceux de Windows ne marchent pas sous Linux)
+node_modules/
+dist/
+coverage/
+.env
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,48 @@
+/* Pages légales (pas de maquette) */
+
+/* Lignes courtes : plus faciles à lire */
+.legal {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.legal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.legal__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-soft);
+}
+
+.legal__text p,
+.legal__text ul {
+  margin: 0;
+}
+
+.legal__text ul {
+  padding-left: 20px;
+}
+
+.legal__text li + li {
+  margin-top: 6px;
+}
+
+.legal__text strong {
+  color: var(--color-text);
+}
+
+/* Soulignés : la couleur seule ne suffit pas (WCAG 1.4.1) */
+.legal__text a {
+  text-decoration: underline;
+}
+
+/* Le tableau des cookies utilise .data-table (global.css) */

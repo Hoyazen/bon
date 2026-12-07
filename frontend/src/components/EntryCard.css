@@ -1,0 +1,191 @@
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+/* Couleur de la rareté, utilisée par le badge et la barre */
+.entry-card--rarity-5 {
+  --rarity-color: var(--color-rarity-5);
+}
+
+.entry-card--rarity-4 {
+  --rarity-color: var(--color-rarity-4);
+}
+
+.entry-card--rarity-3 {
+  --rarity-color: var(--color-rarity-3);
+}
+
+/* Image carrée, quelle que soit la largeur */
+.entry-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-media);
+}
+
+.entry-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry-card__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-bg);
+  background: var(--rarity-color);
+  padding: 3px 6px;
+}
+
+.entry-card__bar {
+  height: 3px;
+  background: var(--rarity-color);
+}
+
+.entry-card__body {
+  padding: 10px 12px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+}
+
+.entry-card__name {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* ----- Image entière (cartes d'epiphany) ----- */
+
+.entry-card--contain .entry-card__media {
+  background: var(--color-media-soft);
+}
+
+/* contain : toute l'image est visible, sans être recadrée */
+.entry-card--contain .entry-card__img {
+  object-fit: contain;
+}
+
+.entry-card--contain .entry-card__body {
+  padding: 12px;
+}
+
+/* Trait seulement sans barre de rareté (la barre sépare déjà) */
+.entry-card--contain .entry-card__media + .entry-card__body {
+  border-top: 1px solid var(--color-border);
+}
+
+/* ----- Image en hauteur (cartes des personnages) ----- */
+
+/* Proportion des fichiers _card (256 × 364) */
+.entry-card--portrait .entry-card__media {
+  aspect-ratio: 256 / 364;
+}
+
+.entry-card--portrait .entry-card__body {
+  align-items: center;
+}
+
+/* Une ligne coupée par "…". min-width: 0 : sinon un élément flex ne rétrécit pas sous son texte. */
+.entry-card--portrait .entry-card__name {
+  min-width: 0;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----- Petite carte en hauteur (tier list) ----- */
+
+/* Cadrée sur le haut (le visage) */
+.entry-card--small .entry-card__media {
+  aspect-ratio: 256 / 300;
+}
+
+.entry-card--small .entry-card__img {
+  object-position: top;
+}
+
+.entry-card--small .entry-card__badge {
+  top: 6px;
+  left: 6px;
+  font-size: 10px;
+  padding: 2px 5px;
+}
+
+.entry-card--small .entry-card__body {
+  padding: 7px 8px 8px;
+}
+
+/* Une ligne coupée par "…" */
+.entry-card--small .entry-card__name {
+  min-width: 0;
+  font-size: 12px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----- Carte pâlie (filtre « Highlight » de la tier list) ----- */
+
+.entry-card--dimmed {
+  opacity: 0.2;
+}
+
+/* ----- Version réduite (blocs "Related" des fiches) ----- */
+
+.entry-card--compact {
+  background: var(--color-media);
+}
+
+.entry-card--compact .entry-card__body {
+  padding: 8px 10px;
+}
+
+.entry-card--compact .entry-card__name {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* ----- Petite icône centrée (bloc "Related artefacts") ----- */
+
+.entry-card--icon {
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+/* Plus de carré : l'icône fait 64px, sans fond */
+.entry-card--icon .entry-card__media {
+  width: 64px;
+  height: 64px;
+  aspect-ratio: auto;
+  background: none;
+}
+
+.entry-card--icon .entry-card__img {
+  object-fit: contain;
+}
+
+.entry-card--icon .entry-card__body {
+  padding: 0;
+  justify-content: center;
+}
+
+.entry-card--icon .entry-card__name {
+  font-size: 12px;
+  letter-spacing: 0;
+}

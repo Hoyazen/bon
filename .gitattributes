@@ -1,0 +1,17 @@
+# Fins de ligne imposées à tous les postes (moi, CI, serveur).
+
+* text=auto
+
+# Scripts lancés par Linux : toujours LF, sinon "/bin/sh\r: No such file or directory"
+*.sh   text eol=lf
+mvnw   text eol=lf
+Dockerfile text eol=lf
+Caddyfile  text eol=lf
+
+# cmd.exe lit mal les étiquettes avec LF
+*.cmd  text eol=crlf
+
+*.webp  binary
+*.png   binary
+*.woff2 binary
+*.jar   binary

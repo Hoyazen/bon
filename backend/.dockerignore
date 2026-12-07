@@ -1,0 +1,8 @@
+# Rien d'inutile ni de secret dans l'image
+target/
+.env
+*.log
+cookies.txt
+.idea/
+.vscode/
+*.iml

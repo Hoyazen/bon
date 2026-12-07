@@ -1,0 +1,16 @@
+/* Page « My favorites » (pas de maquette) */
+
+.favorites__category {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.favorites__category-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}

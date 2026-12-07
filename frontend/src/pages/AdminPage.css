@@ -1,0 +1,270 @@
+/* Espace admin (pas de maquette) */
+
+/* Colonnes de 260px min, une seule sur téléphone */
+.admin__categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin__category {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.admin__category-name {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.admin__category-desc {
+  font-size: 14px;
+  color: var(--color-text-faint);
+}
+
+/* Pas les marges de page de .status-message */
+.admin__status {
+  padding: 0;
+}
+
+/* ----- Contrôle de cohérence ----- */
+
+.admin-consistency {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-consistency__text {
+  margin: 0;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Rouge doux, et le texte dit le problème (WCAG 1.4.1) */
+.admin-consistency__problem {
+  color: var(--color-error);
+}
+
+.admin-consistency__details {
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* On garde le triangle : il dit qu'on peut déplier */
+.admin-consistency__details summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.admin-consistency__details[open] summary {
+  margin-bottom: 12px;
+}
+
+.admin-consistency__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-consistency__list code {
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+/* ----- Liste d'une catégorie -----
+   Fichier importé par les trois pages admin, chargées chacune à la demande. */
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-list__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-toolbar);
+}
+
+.admin-list__search {
+  flex: 1 1 260px;
+}
+
+.admin-list .status-message {
+  padding: 0;
+}
+
+.admin-list__count {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.admin-list__count strong {
+  color: var(--color-text);
+}
+
+.admin-table td {
+  vertical-align: middle;
+}
+
+.admin-table__thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: var(--color-media);
+}
+
+.admin-table__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-table__name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.admin-table__slug {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-text-faint);
+}
+
+/* « None », « Never » en gris */
+.admin-table__none {
+  color: var(--color-text-faint);
+}
+
+.admin-table__actions {
+  text-align: right;
+}
+
+.admin-table__edit {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* ----- Formulaire d'une fiche (AdminEntryPage) ----- */
+
+/* Des champs sur toute la largeur seraient durs à lire */
+.admin-form {
+  max-width: 960px;
+}
+
+/* Ailleurs, il prend toute la largeur */
+.admin-form__submit {
+  padding: 0 28px;
+}
+
+.admin-form__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 18px;
+}
+
+.admin-form__image {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.admin-form__image .form-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Le logo estompé s'affiche si le fichier n'existe pas */
+.admin-form__preview {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--color-border);
+  background: var(--color-media);
+}
+
+.admin-form__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-form__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.admin-form__copy .form-field {
+  flex: 1 1 260px;
+}
+
+.admin-form__select {
+  appearance: auto;
+  cursor: pointer;
+}
+
+/* Police à chasse fixe du système pour garder l'indentation.
+   Deux classes : la règle passe avant .form-field__input quel que soit l'ordre des fichiers. */
+.form-field__input.admin-form__json {
+  font: 13px ui-monospace, Consolas, Menlo, monospace;
+  tab-size: 2;
+}
+
+/* ----- Suppression d'une fiche ----- */
+
+.admin-delete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.admin-delete__text {
+  margin: 0;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Sur téléphone, l'aperçu de l'image passe sous le champ */
+@media (max-width: 639px) {
+  .admin-form__image {
+    flex-direction: column;
+  }
+
+  .admin-table__actions {
+    text-align: left;
+  }
+}

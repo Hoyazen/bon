@@ -1,0 +1,52 @@
+# Dependabot : mises à jour de versions une fois par mois, regroupées, testées par la CI.
+# Les majeures restent seules. Les alertes de sécurité s'activent dans les réglages du dépôt.
+
+version: 2
+updates:
+  # pom.xml
+  - package-ecosystem: maven
+    directory: /backend
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      maven-mineures:
+        update-types: [minor, patch]
+
+  # package.json
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      npm-mineures:
+        update-types: [minor, patch]
+
+  # Images des Dockerfile (celles de docker-compose.prod.yml suivent une version majeure)
+  - package-ecosystem: docker
+    directories:
+      - /backend
+      - /frontend
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: deps
+    groups:
+      images-docker:
+        update-types: [minor, patch]
+
+  # actions de ci.yml
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: deps
+    groups:
+      actions:
+        update-types: [major, minor, patch]

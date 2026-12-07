@@ -1,0 +1,118 @@
+/* Formulaires du site (maquette Auth), importés avec FormField car les pages sont chargées à la demande */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-submit {
+  min-height: 50px;
+  border: 0;
+  border-radius: 2px;
+  font: 800 15px var(--font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Pendant l'envoi : plus pâle, sans effet de survol */
+.form-submit:disabled {
+  opacity: 0.5;
+  filter: none;
+  cursor: wait;
+}
+
+/* Messages du formulaire (pas dans la maquette). Erreur générale en rouge doux. */
+.form-message,
+.form-notice {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-strong);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-message {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* Information après une réussite, sans couleur d'alerte */
+.form-notice {
+  color: var(--color-text-soft);
+}
+
+/* ----- Un champ ----- */
+
+.form-field__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.form-field__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.form-field__input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 2px;
+  color: var(--color-text);
+  font: 500 15px var(--font);
+  /* remplacé par la bordure orange, bien visible (contraste ~6,8:1) */
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.form-field__input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Hauteur libre, agrandissable en hauteur seulement */
+.form-field__input--multiline {
+  height: auto;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.form-field__input::placeholder {
+  color: var(--color-placeholder);
+}
+
+/* Erreur en rouge doux, pour ne pas la confondre avec le focus orange.
+   Le message dit aussi l'erreur : la couleur n'est jamais seule (WCAG 1.4.1). */
+.form-field__input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+/* En erreur et sélectionné : bordure orange pour toujours voir le focus */
+.form-field__input[aria-invalid='true']:focus {
+  border-color: var(--color-accent);
+}
+
+.form-field__help {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-faint);
+}
+
+.form-field__error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-error);
+}

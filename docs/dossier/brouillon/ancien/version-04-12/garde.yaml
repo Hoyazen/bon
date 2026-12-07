@@ -1,0 +1,22 @@
+# Page de garde et réglages du fichier Word (lu par generer-word.sh)
+title: "Gamebase"
+subtitle: "Dossier de projet : site d'informations multi-jeux"
+author: "[À COMPLÉTER : Prénom NOM]"
+date: "Session d'examen du 14/12/2026"
+abstract-title: "Titre professionnel Concepteur développeur d'applications (CDA), niveau 6"
+abstract: |
+  Référentiel TP-01281, millésime 04
+
+  Projet réalisé en entreprise : [À COMPLÉTER : nom de l'entreprise]
+
+  Tuteur : [À COMPLÉTER : nom et fonction]
+
+  Centre de formation : [À COMPLÉTER : nom du centre]
+
+  Version du code présentée : `v1.0.0` (30/11/2026)
+
+  ```{=openxml}
+  <w:p><w:r><w:br w:type="page"/></w:r></w:p>
+  ```
+lang: fr-FR
+toc-title: "Sommaire"

@@ -1,0 +1,11 @@
+/* Inter Tight hébergée par le site plutôt que Google Fonts : pas de blocage de l'affichage,
+   et l'IP des visiteurs n'est pas envoyée à Google (RGPD).
+   Police variable (toutes les graisses dans un fichier), sous-ensemble latin seulement (44 Ko).
+   Licence SIL OFL : public/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/inter-tight-latin.woff2') format('woff2');
+}

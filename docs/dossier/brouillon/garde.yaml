@@ -1,0 +1,4 @@
+# Réglages du fichier Word (lus par generer-word.sh).
+# Pas de page de garde : elle est faite à part, dans Word. Le document commence par le sommaire.
+lang: fr-FR
+toc-title: "Sommaire"

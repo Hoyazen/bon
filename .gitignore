@@ -1,0 +1,24 @@
+# --- Secrets ---
+.env
+.env.prod
+# cookies des tests curl : contient un token valable
+cookies.txt
+
+# --- Back ---
+backend/target/
+
+# --- Front ---
+node_modules/
+frontend/dist/
+
+# --- Logs ---
+*.log
+
+# --- Éditeurs ---
+.idea/
+*.iml
+.vscode/
+
+# --- Système ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { AppRoutes } from '../App.jsx'
+import { GAMES, jsonResponse } from '../testData.js'
+
+// L'accueil dans le site complet. clone() : une Response ne se lit qu'une fois.
+function renderHome(response) {
+  const fetchMock = vi.fn(() => Promise.resolve(response.clone()))
+  vi.stubGlobal('fetch', fetchMock)
+  render(
+    <MemoryRouter initialEntries={['/']}>
+      <AppRoutes />
+    </MemoryRouter>,
+  )
+  return fetchMock
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+describe('SiteLayout', () => {
+  it("reste sur l'accueil (plus de redirection) et charge seulement la liste des jeux", async () => {
+    const fetchMock = renderHome(jsonResponse(GAMES))
+
+    // La sidebar de l'accueil apparaît quand la réponse arrive
+    expect(await screen.findByRole('navigation', { name: 'Games' })).toBeInTheDocument()
+    // la page arrive après la sidebar (lazy)
+    expect(await screen.findByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent('Gamebase / Home')
+    // Un seul appel : la sidebar, la page et le footer lisent la même liste (GamesProvider)
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/api/games'])
+  })
+
+  it("affiche un message si l'API ne répond pas", async () => {
+    renderHome(jsonResponse({ detail: 'Server error' }, 500))
+
+    expect(await screen.findByText('Could not load this page. Please try again later.')).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Games' })).not.toBeInTheDocument()
+  })
+})

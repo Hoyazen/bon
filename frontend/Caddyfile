@@ -1,0 +1,58 @@
+# Caddy : sert le front, transmet /api/* au back, gère le HTTPS (Let's Encrypt) tout seul.
+# SITE_ADDRESS : gamebase.me sur le serveur, localhost sur mon PC.
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# En-têtes de sécurité sur toutes les réponses. "defer" : ils remplacent ceux du back.
+	header {
+		defer
+		# HSTS : 300 s au début, un an une fois le HTTPS validé
+		Strict-Transport-Security "max-age={$HSTS_MAX_AGE:300}"
+		# CSP : seulement les ressources du site (pas de script inline, de CDN ni de Google Fonts).
+		# frame-ancestors 'none' contre le clickjacking.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		# anciens navigateurs sans frame-ancestors
+		X-Frame-Options "DENY"
+		# un site externe ne reçoit que l'origine, pas l'adresse complète
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		# ne pas dire quel serveur tourne
+		-Server
+	}
+
+	# Seulement /api/* : /actuator/health reste interne
+	handle /api/* {
+		# 413 au-delà de 512 Ko, avant Java (le data d'une fiche est limité à ~100 Ko)
+		request_body {
+			max_size 512KB
+		}
+		# Caddy remplace X-Forwarded-For par la vraie IP du visiteur
+		reverse_proxy backend:8080
+	}
+
+	# Le reste : les fichiers du front
+	handle {
+		root * /srv
+
+		# nom avec empreinte, change à chaque build : cache d'un an
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		# un jour
+		@media path /images/* /fonts/*
+		header @media Cache-Control "public, max-age=86400"
+		# revérifiées à chaque visite
+		@pages not path /assets/* /images/* /fonts/*
+		header @pages Cache-Control "no-cache"
+
+		# Routes React : on renvoie index.html et React Router s'en occupe
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# www -> sans www
+www.{$SITE_ADDRESS} {
+	redir https://{$SITE_ADDRESS}{uri} permanent
+}

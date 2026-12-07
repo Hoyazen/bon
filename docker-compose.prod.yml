@@ -1,0 +1,138 @@
+# Production : 4 conteneurs.
+#   Internet --443/80--> caddy --/api/*--> backend:8080 --> postgres, mongo
+# Lancement : docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+# ${NOM:?message} : refuse de démarrer si une variable manque.
+# Seul Caddy publie des ports : Docker passe avant le pare-feu, un "ports:" ouvrirait la base sur Internet.
+
+# Volumes et conteneurs séparés de ceux du développement
+name: gamebase-prod
+
+# Logs communs aux 4 services. journald sur le serveur, json-file sur mon PC (LOG_DRIVER).
+x-logging: &logging
+  driver: ${LOG_DRIVER:-journald}
+
+services:
+  # ---------- PostgreSQL ----------
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB manquant dans .env.prod}
+      # administration à la main seulement
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER manquant}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}
+      # compte du back, créé par deploy/initdb/postgres/01-app-user.sh
+      APP_DB_USER: ${APP_DB_USER:?APP_DB_USER manquant}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?APP_DB_PASSWORD manquant}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # lancés une seule fois, quand le volume est vide
+      - ./deploy/initdb/postgres:/docker-entrypoint-initdb.d:ro
+    # "$$" : le $ est pour le shell du conteneur, pas pour Compose
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [gamebase]
+    logging: *logging
+
+  # ---------- MongoDB ----------
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    # Cache limité à 0,5 Go, sinon il prend la moitié de la mémoire du serveur
+    command: ["--wiredTigerCacheSizeGB", "0.5"]
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_DB:?MONGO_DB manquant}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?MONGO_USER manquant}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?MONGO_PASSWORD manquant}
+      # compte du back, créé par deploy/initdb/mongo/01-app-user.js
+      MONGO_APP_USER: ${MONGO_APP_USER:?MONGO_APP_USER manquant}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?MONGO_APP_PASSWORD manquant}
+    volumes:
+      - mongo-data:/data/db
+      - ./deploy/initdb/mongo:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [gamebase]
+    logging: *logging
+
+  # ---------- Back (Spring Boot) ----------
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    # attend que les deux bases soient prêtes, sinon Flyway échoue
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      # noms des services sur le réseau Docker
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB}
+      # compte à moindre privilège, jamais le super-utilisateur
+      POSTGRES_USER: ${APP_DB_USER}
+      POSTGRES_PASSWORD: ${APP_DB_PASSWORD}
+      MONGO_HOST: mongo
+      MONGO_PORT: "27017"
+      MONGO_DB: ${MONGO_DB}
+      MONGO_USER: ${MONGO_APP_USER}
+      MONGO_PASSWORD: ${MONGO_APP_PASSWORD}
+      # compte Mongo enregistré dans la base gamebase
+      MONGO_AUTH_DB: ${MONGO_DB}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant (openssl rand -base64 32)}
+      FRONT_URL: https://${SITE_ADDRESS:?SITE_ADDRESS manquant}
+    # Pas de "ports:" : seul Caddy joint le back
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      # temps laissé à Flyway et aux connexions
+      start_period: 60s
+    # la JVM en prend 75 %
+    mem_limit: 1g
+    networks: [gamebase]
+    logging: *logging
+
+  # ---------- Caddy : front, HTTPS, proxy ----------
+  caddy:
+    build: ./frontend
+    restart: unless-stopped
+    # pas de site en ligne tant que l'API ne répond pas
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+      HSTS_MAX_AGE: ${HSTS_MAX_AGE:-300}
+    ports:
+      - "80:80"      # HTTP : seulement pour rediriger vers HTTPS et pour Let's Encrypt
+      - "443:443"    # HTTPS
+      - "443:443/udp" # HTTP/3
+    volumes:
+      # certificats gardés, Let's Encrypt limite le nombre de demandes
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [gamebase]
+    logging: *logging
+
+volumes:
+  postgres-data:
+  mongo-data:
+  caddy-data:
+  caddy-config:
+
+# Sous-réseau fixe : le back ne croit X-Forwarded-For que venant de 172.30.0.0/24 (Caddy)
+networks:
+  gamebase:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

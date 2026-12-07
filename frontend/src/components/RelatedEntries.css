@@ -1,0 +1,72 @@
+.related {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Une ligne par rareté : la rareté à gauche, les cartes à droite */
+.related__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+/* Couleur de la rareté pour le texte "4★" */
+.related__row--rarity-5 {
+  --rarity-color: var(--color-rarity-5);
+}
+
+.related__row--rarity-4 {
+  --rarity-color: var(--color-rarity-4);
+}
+
+.related__row--rarity-3 {
+  --rarity-color: var(--color-rarity-3);
+}
+
+.related__stars {
+  width: 40px;
+  flex-shrink: 0;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--rarity-color, var(--color-text-faint));
+}
+
+/* ----- Grilles simples (epiphany, artefact) : pas de cadre ni de lignes par rareté ----- */
+
+/* 130px (epiphanies) ou 150px (artefacts) min, au moins 2 par ligne sur mobile */
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--related-min), calc(50% - 5px)), 1fr));
+  gap: 10px;
+}
+
+.related-grid--contain {
+  --related-min: 130px;
+}
+
+.related-grid--icon {
+  --related-min: 150px;
+}
+
+/* Nom plus petit (maquette). Pas de variante compact : elle changerait aussi le fond. */
+.related-grid--contain .entry-card__body {
+  padding: 8px 10px;
+}
+
+.related-grid--contain .entry-card__name {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* Cartes de 120px minimum, et toujours au moins 2 par ligne sur mobile */
+.related__grid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(120px, calc(50% - 5px)), 1fr));
+  gap: 10px;
+}
