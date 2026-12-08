@@ -8,15 +8,23 @@ J'ai pris l'OWASP Top 10 2021 comme référence. Pour chaque protection, j'ai su
 
 Les mots de passe sont hashés avec BCrypt, un algorithme lent exprès, avec un sel aléatoire différent pour chaque mot de passe : deux comptes avec le même mot de passe ont des hash différents, et une base volée ne donne pas les mots de passe. La règle demande au moins 12 caractères, sans règle de composition, comme le recommande la CNIL quand les tentatives sont limitées. Le maximum est de 72 octets, la limite de BCrypt. Le mot de passe n'est jamais renvoyé par l'API ni écrit dans les logs.
 
+```java
+// BCrypt : hash lent avec un sel aléatoire par mot de passe
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+```
+
+*Choix de BCrypt pour hasher les mots de passe – SecurityConfig.java*
+
+Cette méthode choisit l'algorithme qui hashe les mots de passe : BCrypt. Grâce à `@Bean`, Spring crée cet objet une seule fois et le fournit au reste de l'application, qui s'en sert pour hasher le mot de passe à l'inscription et pour le vérifier à la connexion. Seul le hash est enregistré en base, jamais le mot de passe en clair. Pour changer d'algorithme un jour, il suffirait de modifier cette méthode.
+
 **Le jeton JWT dans un cookie HttpOnly**
 
 Après la connexion, le back crée un JWT signé, valable 7 jours, qui ne contient que l'id, le rôle et la version du jeton. Je l'ai rangé dans un cookie plutôt que dans le `localStorage` du navigateur.
 
-[IMAGE : code-auth-cookies.png — backend/src/main/java/me/gamebase/config/AuthCookies.java, lignes 52 à 62 : la construction du cookie access_token]
-
-*Cookie qui contient le jeton de connexion – VS Code*
-
-Ligne 55, `httpOnly(true)` rend le cookie illisible par le JavaScript de la page : même une faille XSS ne pourrait pas voler le jeton. Ligne 57, `secure` n'envoie le cookie qu'en HTTPS en production. Ligne 59, `SameSite=Strict` empêche le navigateur de l'envoyer avec une requête qui vient d'un autre site. Ligne 61, le cookie vaut pour tout le site.
+Le cookie `access_token` a trois protections : `HttpOnly` le rend illisible par le JavaScript de la page, donc même une faille XSS ne pourrait pas voler le jeton ; `Secure` ne l'envoie qu'en HTTPS en production ; `SameSite=Strict` empêche le navigateur de l'envoyer avec une requête qui vient d'un autre site.
 
 À chaque requête, le back relit le compte en base et compare la version et le rôle du jeton (`TokenVersionConverter`). Un changement de mot de passe augmente la version : tous les anciens jetons sont refusés tout de suite. Un jeton modifié, expiré ou signé avec une autre clé reçoit une réponse 401.
 
@@ -24,29 +32,31 @@ Ligne 55, `httpOnly(true)` rend le cookie illisible par le JavaScript de la page
 
 Un cookie part tout seul avec chaque requête, même si elle est déclenchée par un autre site : c'est l'attaque CSRF. Il faut donc une preuve que la requête vient bien de notre page. Le back pose un deuxième cookie, `XSRF-TOKEN`, que le front recopie dans un en-tête.
 
-[IMAGE : code-client-sendjson.png — frontend/src/api/client.js, lignes 64 à 92 : les fonctions csrfToken et sendJson]
-
-*Envoi d'une requête avec le token CSRF – VS Code*
-
-Lignes 66 à 71, le front lit le token dans le cookie, ou le demande au back à la première visite. Ligne 79, chaque requête d'écriture recopie ce token dans l'en-tête `X-XSRF-TOKEN`. Un autre site peut faire envoyer nos cookies par le navigateur, mais il ne peut ni lire ce cookie ni écrire cet en-tête : sa requête est refusée (lignes 75 et 76). Lignes 88 à 90, une réponse d'erreur devient une `ApiError`, utilisée par les pages pour afficher le bon message. `sendJson` est le seul endroit du front qui écrit vers l'API.
+Le front lit ce token dans le cookie, ou le demande au back à la première visite, et le recopie dans l'en-tête `X-XSRF-TOKEN` de chaque requête d'écriture. Un autre site peut faire envoyer nos cookies par le navigateur, mais il ne peut ni lire ce cookie ni écrire cet en-tête : sa requête est refusée (403). Toutes les écritures vers l'API passent par une seule fonction du front, `sendJson`.
 
 **Les règles d'accès et les rôles**
 
-[IMAGE : code-security-config.png — backend/src/main/java/me/gamebase/config/SecurityConfig.java, lignes 82 à 106 : la protection CSRF et les règles d'accès]
+Les règles d'accès sont écrites une seule fois, dans `SecurityConfig`, et lues dans l'ordre : les routes publiques sont ouvertes à tous, `/api/admin/**` est réservé au rôle ADMIN, et toute autre route demande d'être connecté. Une route oubliée n'est donc jamais ouverte par erreur. Chaque règle est vérifiée par un test, par exemple pour le journal de l'espace admin :
 
-*Protection CSRF et règles d'accès de Spring Security – VS Code*
+```java
+@Test
+void journalRefuseAuxVisiteursEtAuxUtilisateurs() throws Exception {
+    mockMvc.perform(get("/api/admin/audit")).andExpect(status().isUnauthorized());
+    mockMvc.perform(get("/api/admin/audit").cookie(user)).andExpect(status().isForbidden());
+}
+```
 
-Lignes 83 à 87, le commentaire explique un comportement que j'ai découvert : le support JWT de Spring Security désactive la protection CSRF pour toute requête qui contient un jeton, car il suppose un jeton dans un en-tête. Ici, le jeton est dans un cookie : lignes 90 à 96, je remets la règle standard (`POST`, `PUT`, `PATCH` et `DELETE` toujours protégés). La partie 8.3 raconte cette recherche. Lignes 102 à 106, les règles d'accès sont lues dans l'ordre. Ligne 103, les routes publiques sont ouvertes. Ligne 105, `/api/admin/**` est réservé au rôle ADMIN : un visiteur reçoit 401, un USER 403. Ligne 106, toute autre route demande d'être connecté : c'est le refus par défaut, une route oubliée est protégée et non ouverte.
+*Test d'accès refusé au journal de l'espace admin – AdminEntryIntegrationTest.java*
+
+Ce test vérifie que le journal de l'espace admin est bien protégé. `mockMvc.perform` envoie une vraie requête à l'API, d'abord sans être connecté, puis avec le cookie d'un compte USER (`cookie(user)`). Le test attend la réponse 401 (`isUnauthorized`) dans le premier cas, et 403 (`isForbidden`) dans le second. Si la règle d'accès était retirée par erreur, ce test échouerait tout de suite.
+
+Dans `SecurityConfig`, j'ai aussi dû remettre la protection CSRF : le support JWT de Spring Security la désactive pour toute requête qui contient un jeton, car il suppose un jeton dans un en-tête, alors qu'ici il est dans un cookie. J'ai donc remis la règle standard (`POST`, `PUT`, `PATCH` et `DELETE` toujours protégés) ; la partie 8.3 raconte cette recherche.
 
 Le site a deux rôles, USER et ADMIN. Le rôle ADMIN ne s'obtient jamais par l'API : on s'inscrit normalement, puis on lance un script SQL sur le serveur (`backend/scripts/promote-admin.sql`). Un bug de l'application ne peut donc pas donner ce rôle. La documentation (`docs/admin.md`) recommande un compte ADMIN distinct du compte personnel.
 
 **Chacun n'agit que sur ses propres données**
 
-[IMAGE : code-favorite-controller.png — backend/src/main/java/me/gamebase/controller/FavoriteController.java, lignes 51 à 60 : l'ajout d'un favori]
-
-*Ajout d'une fiche aux favoris – VS Code*
-
-Lignes 55 à 57, l'adresse ne contient que la fiche, jamais l'utilisateur. Ligne 58, l'utilisateur vient toujours de son jeton signé (`CurrentUser.id(jwt)`). Il n'existe pas de route du type `/api/users/{id}/favorites`, où il suffirait de changer le numéro pour agir sur le compte d'un autre : c'est la protection contre la faille IDOR, vérifiée par un test entre deux comptes. Ligne 53, `PUT` plutôt que `POST` : envoyer deux fois la requête ne crée pas deux favoris.
+Les routes des favoris ne contiennent que la fiche, jamais l'utilisateur : l'utilisateur vient toujours de son jeton signé (`CurrentUser.id(jwt)`). Il n'existe pas de route du type `/api/users/{id}/favorites`, où il suffirait de changer le numéro pour agir sur le compte d'un autre : c'est la protection contre la faille IDOR, vérifiée par un test entre deux comptes. L'ajout utilise `PUT` plutôt que `POST` : envoyer deux fois la requête ne crée pas deux favoris.
 
 ## Protection contre les vulnérabilités
 
@@ -66,21 +76,13 @@ Lignes 55 à 57, l'adresse ne contient que la fiche, jamais l'utilisateur. Ligne
 
 Le champ `data` d'une fiche accepte n'importe quelle forme. Il est donc vérifié en entier, avant d'être écrit dans MongoDB.
 
-[IMAGE : code-entry-data-validator.png — backend/src/main/java/me/gamebase/dto/EntryDataValidator.java, lignes 58 à 76 : la vérification récursive des clés et de la profondeur]
-
-*Vérification du contenu libre d'une fiche – VS Code*
-
-Lignes 60 à 62, un contenu trop imbriqué est refusé. Lignes 65 et 66, chaque clé doit être faite de lettres, de chiffres, de `_` et de `-` : une clé qui commence par `$` ou contient un point, utilisée dans les injections MongoDB, est refusée. Ligne 64, la clé refusée n'est jamais recopiée dans le message d'erreur, car Bean Validation interprète `{…}` et `${…}` dans les messages (CWE-917). Lignes 69 et 70, la vérification descend dans chaque valeur, et ligne 75, la taille totale est limitée.
+`EntryDataValidator` parcourt tout le contenu, à chaque niveau : un contenu trop imbriqué ou trop gros est refusé, et chaque clé doit être faite de lettres, de chiffres, de `_` et de `-`. Une clé qui commence par `$` ou contient un point, utilisée dans les injections MongoDB, donne donc une réponse 400. La clé refusée n'est jamais recopiée dans le message d'erreur, car Bean Validation interprète `{…}` et `${…}` dans les messages (CWE-917).
 
 **Les en-têtes de sécurité**
 
 En production, Caddy ajoute des en-têtes de sécurité à toutes les réponses.
 
-[IMAGE : code-caddyfile-headers.png — frontend/Caddyfile, lignes 18 à 43 : le bloc header]
-
-*En-têtes de sécurité ajoutés par Caddy – VS Code*
-
-Ligne 24, HSTS oblige le navigateur à n'utiliser que HTTPS ; la durée commence à 5 minutes et passera à un an une fois le site stable. Ligne 32, la CSP n'autorise que les scripts, styles et polices du site lui-même, ce qui est possible parce que le site n'a ni script dans la page, ni CDN, ni Google Fonts. Lignes 34 et 36, `nosniff` et `X-Frame-Options` empêchent l'exécution d'un fichier mal typé et l'affichage du site dans une iframe. Ligne 42, `-Server` retire le nom du serveur. Caddy refuse aussi un corps de plus de 512 Ko vers `/api`.
+HSTS oblige le navigateur à n'utiliser que HTTPS ; la durée commence à 5 minutes et passera à un an une fois le site stable. La CSP n'autorise que les scripts, styles et polices du site lui-même, ce qui est possible parce que le site n'a ni script dans la page, ni CDN, ni Google Fonts. `nosniff` et `X-Frame-Options` empêchent l'exécution d'un fichier mal typé et l'affichage du site dans une iframe, et le nom du serveur est retiré des réponses. Caddy refuse aussi un corps de plus de 512 Ko vers `/api`.
 
 **Les secrets et les comptes des bases**
 

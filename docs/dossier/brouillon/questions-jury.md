@@ -9,7 +9,7 @@ Ce fichier ne fait pas partie du dossier et n'est pas inclus dans le fichier Wor
 2. **Quelle compétence vous a demandé le plus d'efforts ?**
    Réponse personnelle. Pistes : les composants métier de l'admin, avec deux bases sans transaction commune (4.3), ou la sécurité, avec le CSRF et le JWT en cookie (5.1, 8.3).
 3. **Où voit-on l'accès aux données NoSQL ?**
-   Partie 4.2 : `EntryDetail` (document, index unique composé), `EntryDetailRepository` (méthodes dérivées, projection) ; partie 4.3 : `writeData`.
+   Partie 4.2 : la méthode `currentData`, qui lit un document par ses trois slugs. Dans le code : `EntryDetail` (document, index unique composé) et `EntryDetailRepository` (méthodes dérivées, projection) ; partie 4.3 : `writeData`.
 4. **Lisez votre summary en anglais.**
    Relire le Summary à voix haute avant l'examen.
 
@@ -69,6 +69,21 @@ Ce fichier ne fait pas partie du dossier et n'est pas inclus dans le fichier Wor
 7. **Qu'est-ce qu'un DTO, et pourquoi ne jamais renvoyer les entités ?**
    Objet de transfert ; on choisit les champs qui sortent (jamais `password_hash`), et l'API ne dépend pas de la structure de la base (3.3).
 
+8. **Avez-vous écrit des requêtes à la main ?**
+   Deux, toujours avec des paramètres. La purge du journal après un an (`@Modifying`) : une seule requête `DELETE`, alors que la méthode dérivée équivalente chargerait chaque ligne en mémoire avant de la supprimer. Et `findAllKeys`, une requête JPQL qui crée directement un DTO avec les trois slugs, pour le contrôle de cohérence ; son équivalent MongoDB utilise une projection (`fields`) qui ne lit pas `data` (4.2).
+9. **Comment garantissez-vous un seul document MongoDB par fiche ?**
+   Index unique composé `uq_entry_details_game_category_slug` sur `game`, `category` et `slug`, déclaré avec `@CompoundIndex` dans `EntryDetail` et créé au démarrage (auto-index-creation). Son nom suit la même convention que les contraintes PostgreSQL (4.2).
+10. **Que se passe-t-il si le slug est déjà pris ?**
+   `createEntry` appelle d'abord `checkSlugIsFree`, qui cherche avec `findByCategoryIdAndSlug` : une `ConflictException` donne une réponse 409. Si deux admins créent le même slug au même moment, `saveAndFlush` (dans `saveNewEntry`) fait partir l'`INSERT` tout de suite et la contrainte `uq_entries_category_slug` refuse le second, avant l'écriture dans MongoDB (4.3).
+11. **Comment fonctionne la compensation ?**
+   `writeData` lit l'ancien contenu du document avant de l'écrire, puis enregistre auprès de la transaction l'action qui défait l'écriture : si le commit PostgreSQL échoue, l'ancien contenu est remis, ou le document est supprimé. Elle n'est enregistrée qu'après une écriture MongoDB réussie (4.3).
+12. **Comment sont construits les filtres d'une liste ?**
+   Ils viennent de la table `category_filters`, renvoyée par l'API. Un groupe qui n'a qu'une seule valeur est caché. Tous les filtres choisis et la recherche sont combinés dans le même `filter` (rareté, `every` pour les filtres, recherche par nom) (4.4).
+13. **Qu'est-ce que le *mass assignment*, et comment l'évitez-vous ?**
+   Un attaquant ajoute au JSON un champ qu'il ne devrait pas modifier (`role`, `game`…). Le DTO `EntryCreateRequest` ne contient que les champs modifiables : un champ en plus est ignoré ; le jeu et la catégorie viennent de l'adresse. `@Valid` dans le contrôleur déclenche la validation, et `@ValidEntryData` vérifie tout le contenu de `data` (4.5, 5.2).
+14. **Pourquoi avoir découpé `createEntry` en petites méthodes ?**
+   Pour que la méthode principale se lise comme la liste des étapes : vérifier le slug, enregistrer dans PostgreSQL, écrire le journal, écrire dans MongoDB. Les détails sont dans `checkSlugIsFree` et `saveNewEntry` (construction de l'objet `Entry`, `saveAndFlush` et son `try/catch`). Le comportement n'a pas changé : les mêmes tests passent (4.3).
+
 ## 5. Sécurité
 
 1. **Pourquoi un JWT en cookie plutôt que dans le `localStorage` ?**
@@ -85,6 +100,13 @@ Ce fichier ne fait pas partie du dossier et n'est pas inclus dans le fichier Wor
    Ne pas révéler l'existence de l'espace admin. La vraie protection est le 401 ou le 403 du back.
 7. **Comment respectez-vous le RGPD ?**
    Minimisation, Privacy Policy, suppression réelle du compte, purge du journal après un an, logs 6 mois, sauvegardes 14 jours, deux cookies strictement nécessaires, police hébergée par le site (5.3).
+
+8. **Où est configuré BCrypt ?**
+   Dans `SecurityConfig`, le bean `passwordEncoder()` renvoie un `BCryptPasswordEncoder`. Les services reçoivent un `PasswordEncoder` et ne dépendent pas de l'algorithme choisi (5.1).
+9. **Pourquoi calculer le hash même quand l'email est déjà utilisé ?**
+   Pour que la réponse prenne le même temps dans les deux cas : on ne peut pas savoir si un email a un compte. À l'inscription, rien n'est créé et la réponse est la même ; à la connexion, un hash factice est comparé quand l'email est inconnu (4.3, 5.1).
+10. **Quelle différence entre 401 et 403 ?**
+   401 : pas connecté (pas de jeton, ou jeton invalide). 403 : connecté, mais sans le droit, par exemple un USER sur `/api/admin/**` (5.1).
 
 ## 6. Tests
 
@@ -115,6 +137,9 @@ Ce fichier ne fait pas partie du dossier et n'est pas inclus dans le fichier Wor
    Sauvegarde, suppression des volumes, restauration ; mêmes nombres avant et après (1 compte, 110 fiches, 1 favori, 21 documents).
 6. **Pourquoi ne pas avoir pris un autre hébergeur pour mettre en ligne quand même ?**
    Trois à quatre fois plus cher pour quelques jours avant l'examen ; tout est prêt et testé en local ; plan B (Scaleway) documenté ; preuve datée de la rupture de stock.
+
+7. **Que fait exactement le job backend de la CI ?**
+   Il récupère le code, installe Java 21 (`setup-java`, avec un cache des dépendances Maven), génère une clé JWT de test (`openssl rand`, écrite dans `$GITHUB_ENV`, jamais dans le dépôt), puis lance `./mvnw --batch-mode verify`, qui compile, teste et construit le `.jar`. Les bases de test sont des services du job. Le jeton GitHub n'a que le droit de lire le dépôt (7.2).
 
 ## 8. Veille sur les vulnérabilités
 

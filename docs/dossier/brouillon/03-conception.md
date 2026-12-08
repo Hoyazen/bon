@@ -20,11 +20,7 @@ Les acteurs héritent les uns des autres : l'utilisateur connecté peut faire to
 
 L'identité visuelle de Gamebase est un thème sombre, qui met en valeur les illustrations des jeux, avec une seule couleur d'accent, l'orange `#FF6B2C`. Toutes les couleurs, la police et les marges sont écrites une seule fois, sous forme de variables CSS, dans `frontend/src/styles/tokens.css`. Les autres fichiers CSS les utilisent (`var(--color-accent)`) : changer une couleur se fait à un seul endroit.
 
-[IMAGE : code-tokens-css.png — frontend/src/styles/tokens.css, lignes 33 à 61 : l'accent, les couleurs des raretés, la couleur des erreurs, les couleurs de la tier list, la police et la marge des pages]
-
-*Variables de la charte graphique – VS Code*
-
-Ligne 34, l'accent orange sert au lien actif, au focus et aux boutons. Lignes 36 à 38, les trois couleurs de rareté distinguent les fiches 5, 4 et 3 étoiles. Ligne 42, la couleur des erreurs est un rouge doux : la maquette ne dessinait pas les erreurs, et l'orange était déjà la couleur du focus ; son contraste de 7,2:1 dépasse les 4,5:1 demandés par le WCAG. Lignes 51 à 56, les niveaux de la tier list vont du rouge (SSS) au bleu (D). Ligne 58, la police Inter Tight est hébergée par le site. Ligne 61, la marge des pages va de 20 px sur téléphone à 40 px sur grand écran.
+L'accent orange sert au lien actif, au focus et aux boutons. Trois couleurs distinguent les fiches 5, 4 et 3 étoiles, et les niveaux de la tier list vont du rouge (SSS) au bleu (D). La couleur des erreurs est un rouge doux : la maquette ne dessinait pas les erreurs, et l'orange était déjà la couleur du focus ; son contraste de 7,2:1 dépasse les 4,5:1 demandés par le WCAG. La police Inter Tight est hébergée par le site, et la marge des pages va de 20 px sur téléphone à 40 px sur grand écran.
 
 **Les maquettes**
 
@@ -81,21 +77,13 @@ PostgreSQL et MongoDB n'ont pas de transaction commune. J'ai donc fixé une règ
 
 Le front est une application React d'une seule page. React Router choisit la page à afficher selon l'adresse, et les données arrivent de l'API en JSON.
 
-[IMAGE : code-app-routes.png — frontend/src/App.jsx, lignes 68 à 81 : les routes des pages d'un jeu (/:game, :category, :category/:slug, guides, tier-list et la 404)]
-
-*Routes des pages d'un jeu – VS Code*
-
-Ligne 69, une seule route `/:game` sert à tous les jeux, avec la mise en page commune `GameLayout`. Lignes 72 et 73, les chemins fixes `guides` et `tier-list` sont préférés par React Router à une catégorie. Ligne 75, une seule page de liste sert aux 5 rubriques, et ligne 78, une seule page de fiche affiche n'importe quelle fiche. Ligne 80, toute adresse inconnue affiche la page 404 dans la mise en page du jeu. Chaque page est chargée à la demande (`React.lazy`) : le navigateur ne télécharge que le code de la page ouverte.
+Une seule route `/:game` sert à tous les jeux, avec une mise en page commune. Une seule page de liste sert aux 5 rubriques (son code est présenté en partie 4.4), et une seule page de fiche affiche n'importe quelle fiche. Une adresse inconnue affiche la page 404, et chaque page est chargée à la demande (`React.lazy`) : le navigateur ne télécharge que le code de la page ouverte.
 
 **« Un nouveau jeu = des données, pas du code »**
 
 Tout ce qui change d'un jeu à l'autre vient de la base, et le front ne contient aucun nom de catégorie : la forme des cartes (`card_style`), les filtres d'une liste (table `category_filters`), le texte d'introduction, l'ordre des rubriques, ou le fait qu'une fiche ait une page détaillée. Les données de chaque jeu sont décrites dans un fichier JSON, chargé en « upsert » (création ou mise à jour selon le slug) : relancer le chargement ne crée pas de doublon.
 
-[IMAGE : code-seed-genshin.png — backend/src/main/resources/db/seed/genshin-impact.json, lignes 1 à 11 (fichier complet)]
-
-*Fichier de données de Genshin Impact – VS Code*
-
-Ce fichier suffit à ajouter Genshin Impact sur l'accueil, sans une ligne de code. Ligne 2, le slug donne l'adresse du jeu. Lignes 5 et 6, le logo et la bannière sont de simples chemins : les images ne sont jamais stockées en base. Ligne 9, `comingSoon` affiche le jeu en « Coming soon », sans lien. Ligne 10, la liste des catégories est encore vide.
+Par exemple, le fichier de Genshin Impact ne fait que 11 lignes : le slug du jeu, qui donne son adresse, son nom, les chemins du logo et de la bannière (les images ne sont jamais stockées en base), une liste de catégories encore vide, et `comingSoon`, qui affiche le jeu en « Coming soon » sur l'accueil. Il suffit à ajouter Genshin Impact sur l'accueil, sans une ligne de code.
 
 ## Modèle de données
 
